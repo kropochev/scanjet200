@@ -7,6 +7,8 @@ enum Command: String {
     case calibrate
     case version
     case help
+    /// Packaging check for CI, left out of the help text.
+    case checkResources = "check-resources"
 }
 
 @main
@@ -93,6 +95,8 @@ Full page: 300 dpi ≈ 13 s, 600 ≈ 47 s, 1200 ≈ 3 min, 2400 ≈ 12 min.
             print(usageText)
         case .version:
             print(AppVersion.cliLine)
+        case .checkResources:
+            print(try ResourceCheck.run().path)
         case .list:
             try commandList()
         case .scan:

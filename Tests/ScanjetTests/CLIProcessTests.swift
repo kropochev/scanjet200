@@ -25,6 +25,12 @@ final class CLIProcessTests: XCTestCase {
         XCTAssertFalse(result.stdout.contains("probe"))
     }
 
+    func testCheckResourcesFindsBundleWithoutUSB() throws {
+        let result = try TestSupport.runCLI(["check-resources"])
+        XCTAssertEqual(result.status, 0, result.stderr)
+        XCTAssertTrue(result.stdout.contains("scanjet200_ScanjetCore.bundle"))
+    }
+
     func testUnknownCommandAndBadScanArgsFailWithoutUSB() throws {
         let unknown = try TestSupport.runCLI(["not-a-command"])
         XCTAssertNotEqual(unknown.status, 0)

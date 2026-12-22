@@ -98,6 +98,19 @@ jobs:
       - name: Bundle app
         run: ./scripts/bundle-app.sh
 
+      - name: Check app resources
+        run: |
+          app="$PWD/Scanjet 200.app"
+          found=$("$app/Contents/MacOS/scanjet" check-resources)
+          echo "$found"
+          case "$found" in
+            "$app/Contents/Resources/"*) ;;
+            *)
+              echo "::error::resources loaded from '$found', not from the app"
+              exit 1
+              ;;
+          esac
+
       - name: Package DMG
         run: ./scripts/package-dmg.sh "Scanjet-200-${{ needs.version.outputs.version }}-${{ matrix.arch }}.dmg"
 
