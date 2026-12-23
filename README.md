@@ -25,7 +25,22 @@ USB ID: `03f0:1c05`. Optical resolution 2400 dpi, 48-bit CIS, A4 flatbed (~218 �
 - Xcode 15 or later (Swift 5.9+, macOS 13 SDK). Command Line Tools are enough for `swift build` if that SDK is installed.
 - Git, to fetch the `Vendor/libusb` submodule. Homebrew is not required.
 
-The packaged `.app` is unsigned. If Gatekeeper blocks it, open it from Finder (right-click → Open) after a local release build.
+## Install
+
+Download the DMG from [Releases](https://github.com/kropochev/scanjet200/releases) and drag **Scanjet 200** to Applications.
+
+The app is ad-hoc signed and not notarized by Apple, so macOS blocks the first launch. To allow it:
+
+1. Open **Scanjet 200** and dismiss the warning.
+2. Go to **System Settings → Privacy & Security**, find the message about Scanjet 200, and click **Open Anyway**.
+
+On macOS 13 and 14, right-click → **Open** also works. Or remove the quarantine flag in Terminal:
+
+```bash
+xattr -dr com.apple.quarantine "/Applications/Scanjet 200.app"
+```
+
+Releases up to 1.3.0 are reported as “damaged” instead; for those, only the Terminal command works.
 
 ## Build
 

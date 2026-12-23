@@ -27,6 +27,12 @@ rm -rf "$APP/Contents/Resources/scanjet200_ScanjetCore.bundle"
 cp -R "$RESOURCES" "$APP/Contents/Resources/"
 touch "$APP"
 
+# The linker signs only the bare executables. Without a signature over the whole
+# bundle, Gatekeeper reports a downloaded copy as "damaged". Nested code goes first.
+codesign --force --sign - "$APP/Contents/MacOS/scanjet"
+codesign --force --sign - "$APP"
+codesign --verify --deep --strict "$APP"
+
 echo "Created $APP"
 echo "  GUI:  open \"$APP\""
 echo "  CLI:  \"$APP/Contents/MacOS/scanjet\""
